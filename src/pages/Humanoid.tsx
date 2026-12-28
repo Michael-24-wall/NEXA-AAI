@@ -145,7 +145,7 @@ export default function Humanoid() {
             <div className="nexxa-portrait relative overflow-hidden rounded-[28px] border border-electric-400/25 bg-[#040b15] shadow-[0_28px_80px_-24px_rgba(0,0,0,0.95),0_0_50px_-12px_rgba(86,180,255,0.38)]">
               <div className="nexxa-sway">
                 <img
-                  src="/images/nexxa-robot.png"
+                  src={`${import.meta.env.BASE_URL}images/nexxa-robot.png`}
                   alt="NEXXA — the NEXA humanoid companion concept"
                   width={864}
                   height={1152}
