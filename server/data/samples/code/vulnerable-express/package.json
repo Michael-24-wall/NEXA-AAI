@@ -1,0 +1,11 @@
+{
+  "name": "nexa-vulnerable-sample",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "express": "4.17.1",
+    "lodash": "4.17.15",
+    "ejs": "3.1.6",
+    "minimist": "1.2.5"
+  }
+}

@@ -1,0 +1,15 @@
+# Synthetic hardened sshd configuration — review sample only
+Port 22
+PermitRootLogin no
+PermitEmptyPasswords no
+PasswordAuthentication no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+AllowUsers deploy
+X11Forwarding no
+AllowAgentForwarding no
+MaxAuthTries 3
+LoginGraceTime 30
+PermitUserEnvironment no
+AllowTcpForwarding no
+UsePAM yes

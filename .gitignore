@@ -1,0 +1,6 @@
+node_modules
+dist
+server/.runtime
+*.log
+.env
+.DS_Store

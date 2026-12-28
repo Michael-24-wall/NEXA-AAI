@@ -1,0 +1,63 @@
+{
+  "name": "Vulnerable flat office network (synthetic model)",
+  "segments": [
+    {
+      "name": "Corporate LAN",
+      "cidr": "10.10.0.0/16",
+      "purpose": "workstations and servers",
+      "internetFacing": true
+    }
+  ],
+  "services": [
+    {
+      "name": "PostgreSQL",
+      "port": 5432,
+      "host": "10.10.1.10",
+      "segment": "Corporate LAN",
+      "exposedTo": "internet",
+      "encrypted": false,
+      "authentication": "password"
+    },
+    {
+      "name": "Telnet admin",
+      "port": 23,
+      "host": "10.10.1.20",
+      "segment": "Corporate LAN",
+      "exposedTo": "internet",
+      "encrypted": false,
+      "authentication": "password"
+    },
+    {
+      "name": "Internal wiki",
+      "port": 80,
+      "host": "10.10.1.30",
+      "segment": "Corporate LAN",
+      "exposedTo": "any",
+      "encrypted": false,
+      "authentication": "none"
+    },
+    {
+      "name": "Redis cache",
+      "port": 6379,
+      "host": "10.10.1.40",
+      "segment": "Corporate LAN",
+      "exposedTo": "any",
+      "encrypted": false,
+      "authentication": "none"
+    }
+  ],
+  "flows": [
+    {
+      "from": "Internet",
+      "to": "Corporate LAN",
+      "ports": [22, 3389, 3306, 23],
+      "action": "allow",
+      "restricted": false
+    }
+  ],
+  "segmentation": {
+    "flat": true,
+    "microsegmentation": false,
+    "monitoring": false
+  }
+}

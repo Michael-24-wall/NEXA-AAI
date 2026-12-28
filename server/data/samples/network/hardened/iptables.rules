@@ -1,0 +1,20 @@
+# Synthetic hardened firewall ruleset — review sample only
+*filter
+:INPUT DROP [0:0]
+:FORWARD DROP [0:0]
+:OUTPUT ACCEPT [0:0]
+
+# Loopback and stateful return traffic
+-A INPUT -i lo -j ACCEPT
+-A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+# Public web entry point (reverse proxy)
+-A INPUT -p tcp --dport 443 -j ACCEPT
+
+# Remote administration restricted to the management VLAN, with rate limiting
+-A INPUT -p tcp -s 10.20.99.0/24 --dport 22 -m conntrack --ctstate NEW -m limit --limit 6/min --limit-burst 4 -j ACCEPT
+
+# Log and drop everything else
+-A INPUT -j LOG --log-prefix "NEXA-DROP: " --log-level 4
+-A INPUT -j DROP
+COMMIT

@@ -1,0 +1,102 @@
+{
+  "name": "Segmented reference network (synthetic model)",
+  "segments": [
+    {
+      "name": "DMZ",
+      "cidr": "10.20.10.0/24",
+      "purpose": "internet-facing reverse proxy",
+      "internetFacing": true
+    },
+    {
+      "name": "App tier",
+      "cidr": "10.20.20.0/24",
+      "purpose": "application services",
+      "internetFacing": false
+    },
+    {
+      "name": "Data tier",
+      "cidr": "10.20.30.0/24",
+      "purpose": "databases and caches",
+      "internetFacing": false
+    },
+    {
+      "name": "Management VLAN",
+      "cidr": "10.20.99.0/24",
+      "purpose": "management and administration",
+      "internetFacing": false
+    }
+  ],
+  "services": [
+    {
+      "name": "HTTPS reverse proxy",
+      "port": 443,
+      "host": "10.20.10.5",
+      "segment": "DMZ",
+      "exposedTo": "internet",
+      "encrypted": true,
+      "authentication": "oidc"
+    },
+    {
+      "name": "PostgreSQL",
+      "port": 5432,
+      "host": "10.20.30.10",
+      "segment": "Data tier",
+      "exposedTo": "app-tier",
+      "encrypted": true,
+      "authentication": "scram-sha-256"
+    },
+    {
+      "name": "SSH administration",
+      "port": 22,
+      "host": "10.20.99.5",
+      "segment": "Management VLAN",
+      "exposedTo": "management",
+      "encrypted": true,
+      "authentication": "publickey"
+    },
+    {
+      "name": "Internal API",
+      "port": 8443,
+      "host": "10.20.20.10",
+      "segment": "App tier",
+      "exposedTo": "dmz",
+      "encrypted": true,
+      "authentication": "mtls"
+    }
+  ],
+  "flows": [
+    {
+      "from": "Internet",
+      "to": "DMZ",
+      "ports": [443],
+      "action": "allow",
+      "restricted": true
+    },
+    {
+      "from": "DMZ",
+      "to": "App tier",
+      "ports": [8443],
+      "action": "allow",
+      "restricted": true
+    },
+    {
+      "from": "App tier",
+      "to": "Data tier",
+      "ports": [5432],
+      "action": "allow",
+      "restricted": true
+    },
+    {
+      "from": "Management VLAN",
+      "to": "App tier",
+      "ports": [22, 8443],
+      "action": "allow",
+      "restricted": true
+    }
+  ],
+  "segmentation": {
+    "flat": false,
+    "microsegmentation": true,
+    "monitoring": true
+  }
+}

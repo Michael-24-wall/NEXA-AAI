@@ -1,0 +1,7 @@
+<section class="profile">
+  <h2>{{ user.username }}</h2>
+  <div class="bio">{{ user.bio | safe }}</div>
+</section>
+{% autoescape false %}
+  <div class="note">{{ user.note }}</div>
+{% endautoescape %}

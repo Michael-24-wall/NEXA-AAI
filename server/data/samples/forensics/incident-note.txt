@@ -1,0 +1,3 @@
+2026-01-14T02:05:00Z Triage note: Edge gateway alerts raised for unusual authentication activity.
+2026-01-14T02:25:00Z Analyst note: Synthetic evidence set for NEXA prototype demonstration. IP addresses use reserved documentation ranges.
+2026-01-14T02:30:00Z Containment note: Isolate edge-gw and revoke keys for the deploy account (recommended, requires human approval).
